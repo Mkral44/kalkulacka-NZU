@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kolik vám fotovoltaika ušetří? — OBROKOV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fa;
+  --bg2:#eef1f6;
+  --card:#ffffff;
+  --card2:#ffffff;
+  --line:#e6eaf0;
+  --line2:#eef1f5;
+  --orange:#f5921e;
+  --orange2:#ff9d12;
+  --orange-d:#e07d00;
+  --green:#1ca866;
+  --green-d:#13955a;
+  --red:#e0524a;
+  --ink:#0e1726;
+  --txt:#1c2738;
+  --muted:#5b6b7c;
+  --muted2:#8a96a8;
+  --dark:#0f1b2d;
+  --dark2:#16263d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--txt);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,.num{font-family:'Sora',sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+
+/* ---------- TOPBAR (tmavý pruh kvůli logu) ---------- */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 0;
+}
+.logo-img{height:58px;width:auto;display:block}
+.tb-right{display:flex;align-items:center;gap:20px}
+.tb-phone{
+  display:flex;align-items:center;gap:9px;
+  color:#eef2f8;text-decoration:none;font-weight:600;font-size:15px;
+}
+.tb-phone .ic{
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,157,18,.18);
+  display:grid;place-items:center;color:var(--orange2);
+}
+.tb-cta{
+  background:linear-gradient(135deg,var(--orange),var(--orange2));
+  color:#fff;text-decoration:none;font-weight:700;font-size:14px;
+  padding:11px 20px;border-radius:10px;
+  box-shadow:0 6px 18px rgba(245,146,30,.35);
+  transition:transform .15s,box-shadow .15s;
+}
+.tb-cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(245,146,30,.45)}
+
+/* ---------- HERO (tmavý, ale čistý a moderní) ---------- */
+.hero{
+  position:relative;
+  background:linear-gradient(165deg,#13243c 0%,#0f1b2d 100%);
+  overflow:hidden;
+}
+.hero-inner{position:relative;z-index:2;padding:56px 0 80px;text-align:center}
+.badge{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(245,146,30,.14);
+  border:1px solid rgba(245,146,30,.35);
+  color:var(--orange2);
+  padding:8px 16px;border-radius:100px;
+  font-size:13.5px;font-weight:600;letter-spacing:.2px;
+  margin-bottom:22px;
+}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--orange2)}
+h1{
+  font-size:clamp(34px,5.4vw,58px);
+  font-weight:800;line-height:1.08;letter-spacing:-1.2px;
+  margin-bottom:18px;color:#fff;
+}
+h1 .hl{color:var(--orange2)}
+.hero-sub{
+  font-size:clamp(16px,2vw,19px);color:#c8d4e0;
+  max-width:680px;margin:0 auto;
+}
+
+/* ---------- GRID ---------- */
+.app{
+  display:flex;flex-direction:column;gap:24px;
+  margin-top:12px;position:relative;z-index:3;padding-bottom:40px;max-width:960px;margin-left:auto;margin-right:auto;
+  align-items:stretch;
+}
+
+
+.panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:30px 32px;
+  box-shadow:0 12px 40px rgba(20,40,70,.08);
+  align-self:start;
+}
+@media(max-width:920px){.panel{position:static}}
+.panel-h{display:flex;align-items:center;gap:12px;margin-bottom:6px;justify-content:center}
+.panel-h .step{
+  width:30px;height:30px;border-radius:9px;
+  background:linear-gradient(135deg,var(--orange),var(--orange2));
+  color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px;
+  font-family:'Sora';
+}
+.panel-h h2{font-size:20px;font-weight:700;letter-spacing:-.3px;color:var(--ink)}
+.panel-note{color:var(--muted);font-size:13.5px;margin-bottom:22px;padding-left:42px}
+
+/* ---------- INPUTS ---------- */
+.field{margin-bottom:22px}
+.field label{display:block;font-weight:600;font-size:14.5px;margin-bottom:9px;color:var(--ink)}
+.field label .q{
+  display:inline-grid;place-items:center;width:17px;height:17px;
+  border-radius:50%;background:#eef1f5;color:var(--muted);
+  font-size:11px;margin-left:6px;cursor:help;font-weight:700;
+}
+.inp{
+  display:flex;align-items:center;
+  background:#fbfcfe;border:1.5px solid var(--line);
+  border-radius:12px;overflow:hidden;transition:border-color .15s,box-shadow .15s;
+}
+.inp:focus-within{border-color:var(--orange);box-shadow:0 0 0 4px rgba(245,146,30,.12);background:#fff}
+.inp input{
+  flex:1;background:transparent;border:none;outline:none;
+  color:var(--ink);font-size:18px;font-weight:700;font-family:'Sora';
+  padding:14px 16px;width:100%;
+}
+.inp input::placeholder{color:var(--muted2);font-weight:500}
+.inp .unit{padding:0 16px;color:var(--muted);font-weight:600;font-size:14px;white-space:nowrap}
+.help{font-size:12.5px;color:var(--muted2);margin-top:8px;line-height:1.5}
+.help.tarif{font-size:13.5px;font-weight:700;color:var(--ink)}
+.help.tarif span{font-weight:500;color:var(--muted2)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* slider preset chips */
+.chips{display:flex;gap:6px;flex-wrap:nowrap;margin-top:11px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.chip{
+  background:#f4f6fa;border:1px solid var(--line);
+  color:var(--muted);border-radius:9px;padding:6px 11px;font-size:12.5px;white-space:nowrap;flex-shrink:0;
+  cursor:pointer;font-weight:600;transition:.15s;font-family:'Sora';
+}
+.chip:hover{border-color:var(--orange);color:var(--ink)}
+.chip.active{background:rgba(245,146,30,.12);border-color:var(--orange);color:var(--orange-d)}
+.nt-custom{display:none;margin-top:11px}
+.nt-custom.show{display:block}
+
+.auto-box{
+  display:flex;gap:13px;align-items:flex-start;
+  background:#f0f9f4;
+  border:1px solid #cfe9da;
+  border-radius:14px;padding:15px 16px;margin-top:6px;
+}
+.auto-box .ic{color:var(--green);flex-shrink:0;margin-top:1px}
+.auto-box b{color:var(--green-d)}
+.auto-box span{font-size:13.5px;color:#4a5a52}
+
+/* ---------- RESULTS ---------- */
+.res{display:flex;flex-direction:column;gap:28px}
+.scard-savings{margin-top:20px}
+
+/* MODE SWITCH — dva režimy */
+.mode-switch{display:inline-flex;margin-left:auto;margin-right:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;gap:5px;box-shadow:0 10px 30px rgba(20,40,70,.12);margin-top:-30px;margin-bottom:18px;position:relative;z-index:5}
+.ms-btn{font-family:'Sora',sans-serif;font-weight:700;font-size:14.5px;color:var(--muted);background:transparent;border:0;border-radius:10px;padding:11px 22px;cursor:pointer;transition:all .18s}
+.ms-btn:hover{color:var(--ink)}
+.ms-btn.active{background:linear-gradient(135deg,#f5921e,#ff9d12);color:#fff;box-shadow:0 6px 16px rgba(245,146,30,.32)}
+@media(max-width:560px){.mode-switch{display:flex;width:100%}.ms-btn{flex:1;padding:11px 8px;font-size:13.5px}}
+
+/* SLIDER — doba splácení */
+.slider-wrap{display:flex;align-items:center;gap:16px}
+.slider-wrap input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:7px;border-radius:6px;background:linear-gradient(90deg,var(--orange) 0%,var(--orange) var(--fill,100%),var(--line) var(--fill,100%));outline:none}
+.slider-wrap input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--orange-d);cursor:pointer;box-shadow:0 2px 8px rgba(224,125,0,.4)}
+.slider-wrap input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--orange-d);cursor:pointer;box-shadow:0 2px 8px rgba(224,125,0,.4)}
+.slider-val{font-size:14px;color:var(--muted);white-space:nowrap}
+.slider-val b{font-family:'Sora',sans-serif;font-weight:800;font-size:22px;color:var(--orange-d);margin-right:3px}
+.slider-ends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted2);margin-top:6px}
+
+/* HERO STATS — hlavní úspora + splátka + návratnost */
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+.hs-side{display:flex;flex-direction:column;gap:14px}
+@media(max-width:560px){.hero-stats{grid-template-columns:1fr}.hs-side{flex-direction:row}.hs-side .hs-box{flex:1}}
+.hs-box{
+  position:relative;overflow:hidden;
+  background:var(--card);
+  border:1px solid var(--line);border-radius:16px;padding:20px 22px;text-align:center;
+  box-shadow:0 6px 20px rgba(20,40,70,.05);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.hs-side .hs-box{flex:1;padding:16px 18px}
+.hs-box.main{
+  background:linear-gradient(135deg,#f5921e,#ff9d12);
+  border-color:transparent;
+  box-shadow:0 14px 34px rgba(245,146,30,.30);
+}
+.hs-lead{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.3px;text-transform:uppercase}
+.hs-box.main .hs-lead{color:rgba(255,255,255,.9);font-size:12.5px}
+.hs-num{
+  font-family:'Sora';font-weight:800;letter-spacing:-2px;line-height:1;margin:8px 0 6px;
+  font-size:clamp(46px,9vw,68px);color:var(--orange2);
+  white-space:nowrap;
+}
+.hs-box.main .hs-num{color:#fff}
+.hs-num.small{font-size:clamp(28px,4.4vw,38px);color:var(--ink);margin:5px 0 5px;letter-spacing:-1px}
+.hs-num.text{font-size:clamp(26px,4.2vw,34px);letter-spacing:-.5px;white-space:normal;line-height:1.1}
+.hs-u{font-size:.42em;color:var(--ink);font-weight:700;margin-left:5px;letter-spacing:0}
+.hs-box.main .hs-u{color:rgba(255,255,255,.92)}
+.hs-num.small .hs-u{font-size:.52em;margin-left:4px}
+.hs-sub{font-size:12px;color:var(--muted);line-height:1.35}
+.hs-box.main .hs-sub{color:rgba(255,255,255,.92);font-size:13px}
+.hs-box.navr .hs-num.small{color:var(--green-d)}
+.hs-box.navr .hs-num.small .hs-u{color:var(--green-d)}
+
+/* HLAVNÍ POROVNÁNÍ: TEĎ vs. S FV */
+.bigcmp{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:22px 22px 20px;box-shadow:0 8px 26px rgba(20,40,70,.06);
+}
+.bigcmp-h{font-weight:700;font-size:15.5px;margin-bottom:16px;color:var(--ink);text-align:center}
+.bigcmp-grid{display:flex;align-items:stretch;gap:12px}
+.bc-card{flex:1;border-radius:14px;padding:18px 14px;text-align:center;border:1.5px solid}
+.bc-card.now{background:#fdf2f1;border-color:#f3cfcb}
+.bc-card.fve{background:#eefaf3;border-color:#bfe7d2}
+.bc-tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.bc-card.now .bc-tag{color:var(--red)}
+.bc-card.fve .bc-tag{color:var(--green-d)}
+.bc-big{font-family:'Sora';font-weight:800;font-size:30px;letter-spacing:-.5px;line-height:1.05}
+.bc-card.now .bc-big{color:var(--red)}
+.bc-card.fve .bc-big{color:var(--green-d)}
+.bc-per{font-size:12px;color:var(--muted2);margin-top:2px}
+.bc-year{font-size:12.5px;color:var(--muted);margin-top:9px}
+.bc-year b{color:var(--txt);font-weight:700;white-space:nowrap}
+.bc-note{font-size:11px;color:var(--muted2);margin-top:6px;line-height:1.35}
+.bc-split{margin-top:11px;padding-top:11px;border-top:1px dashed #bfe7d2;display:flex;flex-direction:column;gap:5px}
+.bcs-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.5px;color:var(--muted)}
+.bcs-row b{font-family:'Sora',sans-serif;font-weight:700;color:var(--txt);font-size:13.5px;white-space:nowrap}
+.bc-arrow{display:flex;align-items:center;font-size:24px;color:var(--orange);font-weight:800;flex-shrink:0}
+/* kWh blok */
+.bc-kwh{display:flex;gap:14px;margin-top:16px;padding:14px 16px;background:var(--bg2);border-radius:13px}
+.bc-kwh>div{flex:1}
+.kwh-big,.kwh-num{font-family:'Sora';font-weight:800;color:var(--orange-d);font-size:24px;letter-spacing:-.3px}
+.kwh-num{font-size:21px}
+.kwh-lab{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
+.kwh-hint{color:var(--muted2);font-size:11px}
+.kwh-r{border-left:1px solid var(--line);padding-left:14px}
+/* rozpis platby s FV */
+.fve-breakdown{margin-top:16px;padding:18px 20px;background:linear-gradient(180deg,#fbfcfe,#f4f7fb);border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 12px rgba(20,40,80,.05)}
+.fb-title{font-family:'Sora';font-weight:800;font-size:14.5px;color:var(--ink);margin-bottom:13px;display:flex;align-items:center;gap:8px}
+.fb-title svg{color:var(--orange-d);flex-shrink:0}
+.fb-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.fb-row:last-of-type{border-bottom:none}
+.fb-l{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.fb-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:6px}
+.fb-dot.spl{background:var(--orange)}
+.fb-dot.zima{background:#5a8fd6}
+.fb-dot.leto{background:var(--green)}
+.fb-lab{font-size:13.5px;color:var(--txt);font-weight:600;line-height:1.4}
+.fb-hint{display:block;font-size:11px;color:var(--muted2);font-weight:400;margin-top:2px;line-height:1.4}
+.fb-val{font-family:'Sora';font-weight:800;font-size:17px;color:var(--ink);white-space:nowrap}
+.fb-note{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:13px;padding-top:12px;border-top:1px dashed var(--line)}
+.fb-note b{color:var(--txt);font-weight:700}
+.fb-row.fb-sum{border-bottom:none;border-top:2px solid var(--line);margin-top:2px;padding-top:13px}
+.fb-row.fb-sum .fb-lab b{font-size:14px;color:var(--ink);font-weight:800}
+.fb-row.fb-sum .fb-val{font-size:19px;color:var(--orange-d)}
+.fb-dot.dokup{background:#5a8fd6}
+/* zisk / ztráta */
+.bc-result{
+  margin-top:16px;padding:20px 22px;border-radius:16px;
+  background:linear-gradient(135deg,#1ca866,#13955a);
+  display:grid;grid-template-columns:1fr auto;align-items:start;column-gap:16px;row-gap:0;
+}
+.bc-result.loss{background:linear-gradient(135deg,#e0524a,#c5443c)}
+.bcr-table{width:100%;margin-top:10px;border-top:1px solid rgba(255,255,255,.15);padding-top:10px}
+.bcr-thead{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:rgba(255,255,255,.5);margin-bottom:6px;padding:0 2px}
+.bcr-tr{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:13px;font-weight:600;padding:5px 2px;border-radius:6px}
+.bcr-tr span:first-child{color:rgba(255,255,255,.7)}
+.bcr-tr span:nth-child(2){color:#ffb347;font-weight:700}
+.spl-fixed{color:rgba(255,255,255,.9)}
+.bcr-tr.highlight{background:rgba(255,255,255,.08);margin-top:3px}
+.bcr-tr.highlight span:first-child{color:#fff;font-weight:700}
+.spl-free{color:#34d17e;font-weight:800}
+.bc-result.neutral{background:linear-gradient(135deg,#2b7fd4,#1f66b0)}
+.bcr-lab{grid-column:1;grid-row:1;color:#fff;font-size:16px;font-weight:700;line-height:1.35;align-self:center}
+.bcr-lab b{font-weight:800;color:#fff}
+.bcr-lab small{display:block;font-size:12.5px;font-weight:500;color:rgba(255,255,255,.85);line-height:1.45;margin-top:5px}
+.bcr-val{grid-column:2;grid-row:1;justify-self:end;align-self:center;font-family:'Sora';font-weight:800;font-size:36px;color:#fff;letter-spacing:-1px;white-space:nowrap;line-height:1}
+.bcr-val.small{font-size:30px;line-height:1;width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.18);font-weight:700}
+.bcr-val.soon{font-size:22px;line-height:1.25;text-align:right;letter-spacing:0;white-space:normal}
+.bcr-year{grid-column:2;grid-row:2;justify-self:end;color:rgba(255,255,255,.95);font-size:13.5px;margin-top:4px}
+.bcr-year b{color:#fff;font-weight:800}
+.bcr-sub{grid-column:1 / -1;grid-row:3;color:#fff;font-size:13px;line-height:1.5;border-top:1px solid rgba(255,255,255,.28);padding-top:12px;margin-top:14px}
+.bcr-sub b{color:#fff;font-weight:800;white-space:nowrap}
+@media(max-width:560px){
+  .bigcmp-grid{flex-direction:column}
+  .bc-arrow{transform:rotate(90deg);justify-content:center;padding:2px 0}
+  .bc-big{font-size:27px}
+  .bc-kwh{flex-direction:column;gap:12px}
+  .kwh-r{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:12px}
+  .bc-result{justify-content:center;text-align:center}
+  .bcr-year{text-align:center}
+}
+
+/* MĚSÍČNÍ SPLÁTKA */
+.splatka{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:#fff7ec;
+  border:1px solid #f5d9b0;border-radius:14px;
+  padding:15px 19px;
+}
+.splatka .spl-l{display:flex;flex-direction:column;gap:2px}
+.splatka .spl-t{font-size:14px;color:var(--ink);font-weight:700}
+.splatka .spl-s{font-size:12.5px;color:var(--muted)}
+.splatka .spl-v{font-family:'Sora',sans-serif;font-weight:800;font-size:27px;color:var(--orange-d);white-space:nowrap;line-height:1}
+.splatka .spl-v small{font-size:15px;font-weight:700;margin-left:3px}
+
+/* INFLACE — velký výrazný blok */
+.inflace-big{
+  display:flex;gap:15px;align-items:flex-start;
+  background:linear-gradient(135deg,#fff3e0,#ffe9cc);
+  border:1.5px solid #f3c98a;border-radius:16px;padding:18px 20px;
+  box-shadow:0 6px 18px rgba(245,146,30,.12);
+}
+.ib-ic{color:var(--orange-d);flex-shrink:0;margin-top:2px}
+.ib-head{font-family:'Sora';font-weight:800;font-size:16.5px;color:var(--orange-d);line-height:1.25;margin-bottom:6px}
+.ib-body{font-size:13.5px;color:#5a4a33;line-height:1.6}
+.ib-body b{color:var(--orange-d);font-weight:700;white-space:nowrap}
+.ib-foot{font-size:12px;color:#7a6646;line-height:1.55;margin-top:11px;padding-top:10px;border-top:1px solid rgba(224,125,0,.18)}
+.ib-foot b{color:var(--orange-d);font-weight:700}
+/* dvousloupcové srovnání v inflaci */
+.ib-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.ib-col{background:rgba(255,255,255,.6);border:1px solid rgba(224,125,0,.16);border-radius:12px;padding:11px 13px}
+.ib-col-lab{font-size:11.5px;font-weight:700;color:#8a7656;text-transform:uppercase;letter-spacing:.03em;margin-bottom:5px}
+.ib-col-val{font-family:'Sora';font-weight:800;font-size:20px;line-height:1.15;white-space:nowrap}
+.ib-col-val.flat{color:#5a4a33}
+.ib-col-val.rise{color:var(--orange-d)}
+.ib-col-tag{font-size:11.5px;line-height:1.4;margin-top:5px}
+.ib-col-tag.flat{color:#7a6646}
+.ib-col-tag.rise{color:#b5651d}
+.ib-col-tag b{font-weight:800}
+@media(max-width:560px){.ib-cmp{grid-template-columns:1fr}.ib-col-val{font-size:18px}}
+
+/* SEZÓNNÍ mini */
+.season-mini{
+  display:flex;gap:11px;align-items:center;
+  font-size:14.5px;color:var(--ink);line-height:1.55;font-weight:600;
+  padding:14px 17px;margin-top:4px;
+  background:#fff7ec;
+  border:1px solid #f5d9b0;border-radius:13px;
+}
+.season-mini .sm-ic{font-size:20px;flex-shrink:0}
+
+/* chart */
+.chart-card{
+  background:var(--card);
+  border:1px solid var(--line);border-radius:16px;padding:22px;
+  box-shadow:0 6px 20px rgba(20,40,70,.05);
+}
+.chart-card h3{font-size:16px;font-weight:700;margin-bottom:3px;color:var(--ink)}
+.chart-card .csub{font-size:13px;color:var(--muted);margin-bottom:16px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+.legend span{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted)}
+.legend i{width:14px;height:4px;border-radius:3px;display:inline-block}
+canvas{width:100%;height:auto;display:block}
+.chart-expl{font-size:13px;color:#4a5566;margin-top:14px;line-height:1.55;background:#f6f8fb;border-radius:11px;padding:13px 15px}
+.chart-expl b{color:var(--orange-d)}
+
+.disc{font-size:13px;color:var(--muted);line-height:1.6;text-align:center;padding:8px 12px}
+
+/* ---------- CTA / LEAD ---------- */
+/* ══ LEAD FORMULÁŘ ══ */
+.lead-sec{
+  padding:80px 0 88px;
+  background:linear-gradient(160deg,#0f1e34 0%,#162b47 55%,#1a3555 100%);
+  position:relative;overflow:hidden;
+}
+.lead-sec::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 70% at 75% 40%,rgba(245,146,30,.10),transparent),
+    radial-gradient(ellipse 40% 50% at 20% 80%,rgba(245,146,30,.06),transparent);
+  pointer-events:none;
+}
+.lead-eyebrow{text-align:center;margin-bottom:44px}
+.lead-eyebrow-title{
+  font-family:'Sora',sans-serif;font-size:clamp(28px,3.5vw,38px);font-weight:800;
+  color:#fff;letter-spacing:-.8px;line-height:1.15;margin-bottom:10px;
+}
+.lead-eyebrow-title .hl{color:var(--orange2)}
+.lead-eyebrow-sub{font-size:16px;color:#a8bdd4;max-width:560px;margin:0 auto}
+.lead-card{
+  display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;
+  max-width:1040px;margin:0 auto;
+}
+@media(max-width:840px){.lead-card{grid-template-columns:1fr;gap:36px}}
+/* Benefity vlevo */
+.lead-left{}
+.benefits{list-style:none;display:flex;flex-direction:column;gap:18px;margin:0}
+.benefit-item{
+  display:flex;align-items:flex-start;gap:16px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;padding:16px 18px;
+  transition:background .2s;
+}
+.benefit-item:hover{background:rgba(245,146,30,.08);border-color:rgba(245,146,30,.2)}
+.b-ico{
+  width:40px;height:40px;border-radius:11px;flex-shrink:0;
+  background:rgba(245,146,30,.15);border:1px solid rgba(245,146,30,.3);
+  color:var(--orange2);display:flex;align-items:center;justify-content:center;
+}
+.benefit-text{}
+.benefit-title{font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:#fff;margin-bottom:3px}
+.benefit-desc{font-size:13.5px;color:#8fa8c4;line-height:1.45}
+/* Formulář vpravo */
+.lead-right{
+  background:rgba(255,255,255,.07);
+  border:1.5px solid rgba(255,255,255,.15);
+  border-radius:22px;padding:36px 32px;
+  backdrop-filter:blur(14px);
+}
+.lform-title{font-family:'Sora',sans-serif;font-weight:800;font-size:20px;color:#fff;margin-bottom:6px}
+.lform-sub{font-size:14px;color:#8fa8c4;margin-bottom:24px}
+.lform{display:flex;flex-direction:column;gap:14px}
+.lf-row{}
+.lf-field{display:flex;flex-direction:column;gap:6px}
+.lf-lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.85)}
+.lf-inp{
+  background:rgba(255,255,255,.10);
+  border:1.5px solid rgba(255,255,255,.22);
+  border-radius:11px;padding:13px 16px;
+  color:#fff;font-family:'Inter',sans-serif;font-size:15px;font-weight:500;
+  outline:none;transition:border-color .2s,background .2s;width:100%;box-sizing:border-box;
+}
+.lf-inp::placeholder{color:rgba(255,255,255,.45)}
+.lf-inp:focus{border-color:var(--orange);background:rgba(245,146,30,.07)}
+.lf-phone{position:relative;display:flex;align-items:stretch;border:1.5px solid rgba(255,255,255,.22);border-radius:11px;overflow:hidden;background:rgba(255,255,255,.10);transition:border-color .2s,background .2s}
+.lf-phone:focus-within{border-color:var(--orange);background:rgba(245,146,30,.07)}
+.lf-pfx{padding:0 14px;font-size:13px;font-weight:700;color:rgba(255,255,255,.7);white-space:nowrap;display:flex;align-items:center;border-right:1px solid rgba(255,255,255,.15);flex-shrink:0;letter-spacing:.2px}
+.lf-phone .lf-inp{border:none!important;background:transparent!important;border-radius:0!important;padding-left:12px}
+.lf-phone .lf-inp:focus{background:transparent!important}
+.lf-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,var(--orange),var(--orange-d));
+  color:#fff;border:none;border-radius:12px;
+  padding:16px 24px;font-family:'Sora',sans-serif;font-size:16px;font-weight:800;
+  cursor:pointer;transition:transform .15s,box-shadow .15s;
+  box-shadow:0 8px 24px rgba(245,146,30,.35);margin-top:6px;
+}
+.lf-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(245,146,30,.45)}
+.lf-btn:active{transform:none}
+.lf-note{font-size:12px;color:rgba(255,255,255,.55);text-align:center;line-height:1.5;margin-top:-2px}
+/* Potvrzení */
+.lf-sent{text-align:center;padding:20px 0}
+.lf-sent-ico{width:56px;height:56px;border-radius:50%;background:rgba(28,168,102,.15);border:2px solid var(--green);color:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.lf-sent h3{font-size:22px;font-weight:800;color:#fff;margin-bottom:8px}
+.lf-sent p{color:#8fa3bc;font-size:15px}
+/* addr-list tmavý styl */
+.addr-wrap{position:relative}
+.addr-list{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30;background:#1b2c45;border:1px solid rgba(255,255,255,.15);border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5);display:none;}
+.addr-list.show{display:block}
+.addr-item{display:flex;align-items:center;gap:10px;padding:11px 16px;cursor:pointer;transition:background .12s;border-bottom:1px solid rgba(255,255,255,.06)}
+.addr-item:last-child{border-bottom:none}
+.addr-item:hover{background:rgba(245,146,30,.12)}
+.addr-ico{color:var(--orange2);flex-shrink:0;opacity:.8}
+.addr-txt{font-size:13.5px;color:#d4e2f0;line-height:1.4;word-break:break-word}
+
+.scard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;box-shadow:0 4px 24px rgba(20,40,80,.07)}
+.scard-ttl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:14px}
+.spills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.spill{padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700;color:var(--txt);background:var(--bg);border:1.5px solid var(--line);transition:all .15s;font-family:'Inter',sans-serif;cursor:pointer}
+.spill.on,.spill:hover{background:#FFF7EB;border-color:#F5A623;color:#C8811A}
+.srange{display:block;width:100%;height:6px;border-radius:6px;-webkit-appearance:none;appearance:none;outline:none;cursor:pointer;background:var(--line);margin-bottom:18px;transition:background .2s}
+.srange::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--orange);box-shadow:0 2px 8px rgba(245,146,30,.4);cursor:pointer;transition:transform .15s}
+.srange::-webkit-slider-thumb:hover{transform:scale(1.15)}
+.srange::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--orange);border:none;box-shadow:0 2px 8px rgba(245,146,30,.4)}
+.sresult{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border:1.5px solid var(--line);border-radius:13px;padding:14px 18px;gap:10px}
+.sres-lbl{font-size:13px;color:var(--muted);font-weight:600;flex-shrink:0}
+.sres-val{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.5px}
+.sres-val.pos{color:var(--green-d)}
+.sbar-wrap{height:7px;border-radius:7px;background:var(--line);overflow:hidden;margin-top:12px;margin-bottom:6px}
+.sbar-fill{height:100%;border-radius:7px;background:linear-gradient(90deg,var(--orange),#FFD166);transition:width .4s cubic-bezier(.4,0,.2,1);width:0%}
+.sbar-txt{font-size:11.5px;font-weight:600;color:var(--muted);text-align:right}
+.sbar-txt.done{color:var(--green-d)}
+
+.phone-inp{display:flex;align-items:stretch;overflow:hidden;padding:0!important}
+.phone-pfx{padding:0 12px;font-weight:600;font-size:14px;color:rgba(255,255,255,.45);border-right:1px solid rgba(255,255,255,.1);display:flex;align-items:center;background:transparent;white-space:nowrap;flex-shrink:0}
+.phone-inp input{border:none!important;background:transparent!important;padding-left:12px!important;flex:1;min-width:0}
+.phone-inp input:focus{outline:none!important;box-shadow:none!important}
+
+/* ── DETAILS rozbalovací ── */
+.fve-details{margin-top:20px;border:1.5px solid var(--orange);border-radius:12px;overflow:hidden;background:#fff}
+.fve-details-sum:hover{background:var(--surface-offset,#f0ede8)}
+.fds-arr{margin-left:auto;font-size:18px;color:var(--muted);transition:transform .2s;display:inline-block}
+.fve-details[open] .fds-arr{transform:rotate(90deg)}
+
+.fve-details-sum{display:flex;align-items:center;gap:10px;padding:16px 20px;cursor:pointer;list-style:none;font-family:'Sora',sans-serif;font-size:14.5px;font-weight:700;color:var(--orange-d,#c05800);user-select:none;background:#fff8f0;transition:background .15s}
+.fve-details-sum::-webkit-details-marker{display:none}
+.fds-ico{color:var(--orange-d);flex-shrink:0;display:flex;align-items:center}
+.fds-arr{margin-left:auto;font-size:18px;color:var(--muted);transition:transform .22s;font-weight:400}
+details[open] .fds-arr{transform:rotate(90deg)}
+.fds-body{padding:0 18px 16px;border-top:1px solid var(--line)}
+.fds-body .fve-breakdown{margin-top:0;border:none;background:none;box-shadow:none;padding:0}
+.fds-body .bc-kwh{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+
+/* ===== VÝVOJ CEN ENERGIÍ BLOK ===== */
+.price-chart-block{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 32px 24px;box-shadow:0 4px 24px rgba(20,40,80,.07);margin-top:20px}
+.pcb-header{margin-bottom:18px}
+.pcb-title{font-family:'Sora',sans-serif;font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.3px;margin-bottom:4px}
+.pcb-sub{font-size:13.5px;color:var(--muted);font-weight:500}
+#priceCmpChart{width:100%;display:block;border-radius:10px}
+.pcb-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.pcb-leg-item{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.pcb-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+.pcb-note{font-size:14.5px!important;font-weight:700!important;color:var(--ink)!important;margin-top:14px;line-height:1.5}
+
+.pcb-tbl{width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-top:4px}
+.pcb-th{display:grid;grid-template-columns:1fr 1.3fr 1.3fr;background:var(--bg);padding:11px 20px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);border-bottom:1px solid var(--line);text-align:center}
+.pcb-th span:first-child{text-align:left}
+.pcb-tr{display:grid;grid-template-columns:1fr 1.3fr 1.3fr;padding:13px 20px;border-bottom:1px solid var(--line);align-items:center;text-align:center}
+.pcb-tr:last-child{border-bottom:none}
+.pcb-tr span:first-child{font-size:14px;font-weight:600;color:var(--ink);text-align:left}
+.e-val{font-size:16px;font-weight:800;color:#e07000}
+.s-val{font-size:16px;font-weight:700;color:var(--ink)}
+.pcb-done{background:rgba(52,209,126,0.07)}
+.pcb-done span:first-child{color:var(--green-d);font-weight:700}
+.pcb-done .e-val{color:var(--green-d);font-weight:800}
+.s-free{font-size:13px;font-weight:700;color:var(--green-d)}
+
+/* ===== FOOTER ===== */
+footer{
+  background:linear-gradient(180deg,#0c1927 0%,#091420 100%);
+  border-top:1px solid rgba(255,255,255,.07);
+  padding:40px 0;
+  text-align:center;
+}
+.f-inner{display:flex;flex-direction:column;align-items:center;gap:18px}
+.f-logo{height:50px;width:auto;display:block;margin:0 auto;opacity:.92}
+.f-tagline{font-size:13.5px;color:#7a8fa8;line-height:1.7}
+.f-tagline a{color:#9bb5cc;text-decoration:none;font-weight:600;transition:color .15s}
+.f-tagline a:hover{color:var(--orange2)}
+.f-divider{width:48px;height:2px;background:linear-gradient(90deg,var(--orange),var(--orange2));border-radius:2px;margin:0 auto}
+
+.hero-label{
+  font-family:'Sora',sans-serif;
+  font-size:clamp(13px,1.8vw,16px);
+  font-weight:600;
+  color:var(--orange2);
+  letter-spacing:.4px;
+  text-transform:uppercase;
+  margin-bottom:14px;
+  opacity:.9;
+}
+
+.pcb-tr.pcb-losing{background:rgba(230,80,70,.06)}
+.pcb-tr.pcb-losing span:first-child{color:#d45050;font-weight:700}
+.pcb-tr.pcb-losing .e-val{color:#d45050}
+.pcb-tr.pcb-winning{background:rgba(52,209,126,.05)}
+.pcb-tr.pcb-winning span:first-child{color:var(--green-d);font-weight:700}
+.pcb-tr.pcb-winning .e-val{color:var(--green-d)}
+.sres-val.neg{color:#d45050}
+.pcb-winning .s-val{color:var(--green-d);font-weight:800}
+.pcb-losing .s-val{color:var(--green-d);font-weight:800}
+.pcb-done .s-val{color:var(--green-d);font-weight:800}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <img class="logo-img" src="data:image/png;base64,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" alt="OBROKOV s.r.o.">
+      <div class="tb-right">
+        <a class="tb-phone" href="tel:+420773622985">
+          <span class="ic">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          +420 773 622 985
+        </a>
+        <a class="tb-cta" href="#kontakt">Nezávazná poptávka</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="hero-inner">
+      <p class="hero-label">Orientační kalkulačka pro podporu NZÚ 2026</p>
+      <h1>Kolik vám fotovoltaika <span class="hl">ušetří?</span></h1>
+      <p class="hero-sub">Zadejte svou roční spotřebu, cenu elektřiny ve vysokém a nízkém tarifu a poměr jejich využití. Kalkulačka vám spočítá orientační návratnost investice. Pokud už máte konkrétní nabídku, přepněte na záložku <strong style="color:#e8c97a">„Už mám nabídku"</strong> a jednoduše si ji ověřte.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div style="text-align:center">
+      <div class="mode-switch" role="tablist">
+        <button class="ms-btn active" id="modeB" type="button">Chci fotovoltaiku</button>
+        <button class="ms-btn" id="modeA" type="button">Už mám nabídku</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="app">
+
+      <!-- LEFT: INPUTS -->
+      <div class="panel">
+        <!-- ===== REŽIM B: CHCI FOTOVOLTAIKU ===== -->
+        <div id="panelB">
+        <div class="panel-h"><span class="step">1</span><h2>Vaše spotřeba</h2></div>
+        <p class="panel-note">Najdete ji na ročním vyúčtování od dodavatele.</p>
+
+        <div class="field">
+          <label>Roční spotřeba elektřiny</label>
+          <div class="inp">
+            <input type="number" id="spotreba" value="4000" min="1000" max="40000" step="100">
+            <span class="unit">kWh / rok</span>
+          </div>
+          <div class="chips" id="chipRow">
+            <span class="chip" data-v="3000">Byt · 3 000</span>
+            <span class="chip active" data-v="4000">Menší dům · 4 000</span>
+            <span class="chip" data-v="6000">Rodinný dům · 6 000</span>
+            <span class="chip" data-v="9000">Dům + auto · 9 000</span>
+          </div>
+          <p class="help">Nevíte přesně? Vyberte, co se vám nejvíc blíží.</p>
+        </div>
+
+        <div class="field">
+          <label>Cena elektřiny, kterou teď platíte</label>
+          <div class="two">
+            <div>
+              <div class="inp">
+                <input type="number" id="cenaVT" value="6.0" min="2" max="20" step="0.1">
+                <span class="unit">Kč/kWh</span>
+              </div>
+              <p class="help tarif">Vysoký tarif <span>(běžná denní cena)</span></p>
+            </div>
+            <div>
+              <div class="inp">
+                <input type="number" id="cenaNT" value="4.5" min="2" max="20" step="0.1">
+                <span class="unit">Kč/kWh</span>
+              </div>
+              <p class="help tarif">Nízký tarif <span>(noc / ohřev vody)</span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Kolik spotřeby je v nízkém tarifu (NT)?</label>
+          <div class="chips" id="ntRow">
+            <span class="chip" data-nt="0">Jen 1 tarif</span>
+            <span class="chip active" data-nt="40">Běžná domácnost</span>
+            <span class="chip" data-nt="60">Hodně v noci</span>
+            <span class="chip" data-nt="custom">Vlastní poměr</span>
+          </div>
+          <div class="nt-custom" id="ntCustom">
+            <div class="inp">
+              <input type="number" id="ntPct" value="40" min="0" max="100" step="5">
+              <span class="unit">% v nízkém tarifu</span>
+            </div>
+          </div>
+          <p class="help">Nízký tarif je levnější noční proud (např. při ohřevu vody bojlerem nebo nabíjení auta). Pokud máte jen jeden tarif, vyberte „Jen 1 tarif".</p>
+        </div>
+
+        <div class="auto-box">
+          <span class="ic">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>
+          </span>
+          <span><b>O zbytek se postaráme my.</b> Podle vaší spotřeby sami navrhneme ideální velikost elektrárny, baterii i počet panelů. Vy se o nic technického starat nemusíte.</span>
+        </div>
+        </div><!-- /panelB -->
+
+        <!-- ===== REŽIM A: UŽ MÁM NABÍDKU ===== -->
+        <div id="panelA" style="display:none">
+          <div class="panel-h"><span class="step">1</span><h2>Vaše nabídka</h2></div>
+          <p class="panel-note">Zadejte čísla z cenové nabídky, kterou už máte.</p>
+
+          <div class="field">
+            <label>Cena elektrárny celkem</label>
+            <div class="inp">
+              <input type="number" id="aCena" value="250000" min="50000" max="3000000" step="1000">
+              <span class="unit">Kč</span>
+            </div>
+            <p class="help">Celková cena včetně montáže z vaší nabídky.</p>
+          </div>
+
+          <div class="field">
+            <label>Výkon elektrárny</label>
+            <div class="inp">
+              <input type="number" id="aKwp" value="8" min="1" max="50" step="0.1">
+              <span class="unit">kWp</span>
+            </div>
+            <p class="help">Najdete v nabídce — např. „8 kWp“.</p>
+          </div>
+
+          <div class="field">
+            <label>Vaše roční spotřeba elektřiny</label>
+            <div class="inp">
+              <input type="number" id="aSpotreba" value="5000" min="1000" max="40000" step="100">
+              <span class="unit">kWh / rok</span>
+            </div>
+            <div class="chips" id="aChipRow">
+              <span class="chip" data-av="3000">Byt · 3 000</span>
+              <span class="chip" data-av="4000">Menší dům · 4 000</span>
+              <span class="chip active" data-av="5000">Rodinný dům · 6 000</span>
+              <span class="chip" data-av="9000">Dům + auto · 9 000</span>
+            </div>
+            <p class="help">Z ročního vyúčtování od dodavatele. Nevíte? Vyberte odhad.</p>
+          </div>
+
+          <div class="field">
+            <label>Cena elektřiny, kterou teď platíte</label>
+            <div class="two">
+              <div>
+                <div class="inp">
+                  <input type="number" id="aCenaVT" value="6.0" min="2" max="20" step="0.1">
+                  <span class="unit">Kč/kWh</span>
+                </div>
+                <p class="help tarif">Vysoký tarif <span>(běžná denní cena)</span></p>
+              </div>
+              <div>
+                <div class="inp">
+                  <input type="number" id="aCenaNT" value="4.5" min="2" max="20" step="0.1">
+                  <span class="unit">Kč/kWh</span>
+                </div>
+                <p class="help tarif">Nízký tarif <span>(noc / ohřev vody)</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Kolik spotřeby je v nízkém tarifu (NT)?</label>
+            <div class="chips" id="aNtRow">
+              <span class="chip" data-nt="0">Jen 1 tarif</span>
+              <span class="chip active" data-nt="40">Běžná domácnost</span>
+              <span class="chip" data-nt="60">Hodně v noci</span>
+              <span class="chip" data-nt="custom">Vlastní poměr</span>
+            </div>
+            <div class="nt-custom" id="aNtCustom">
+              <div class="inp">
+                <input type="number" id="aNtPct" value="40" min="0" max="100" step="5">
+                <span class="unit">% v nízkém tarifu</span>
+              </div>
+            </div>
+            <p class="help">Nízký tarif je levnější noční proud (např. při ohřevu vody bojlerem nebo nabíjení auta). Pokud máte jen jeden tarif, vyberte „Jen 1 tarif“.</p>
+          </div>
+
+          <div class="auto-box">
+            <span class="ic">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </span>
+            <span><b>Výsledky jsou orientační.</b> Výpočet vychází z vámi zadané nabídky a odhadu výroby FVE. Reálné výsledky závisí na orientaci střechy, stínění a způsobu využití elektřiny.</span>
+          </div>
+        </div><!-- /panelA -->
+      </div>
+
+      <!-- RIGHT: RESULTS -->
+      <div class="res">
+
+        <!-- HERO: klíčová čísla -->
+        <div class="hero-stats">
+          <div class="hs-box main">
+            <div class="hs-lead" id="cashLead">Ušetříte každý měsíc</div>
+            <div class="hs-num"><span id="cashMes">640</span><span class="hs-u" id="cashUnit">Kč</span></div>
+            <div class="hs-sub" id="cashSub">oproti tomu, co teď platíte za elektřinu</div>
+          </div>
+          <div class="hs-side">
+            <div class="hs-box splat">
+              <div class="hs-lead">Měsíční splátka</div>
+              <div class="hs-num small"><span id="splatkaMesHero">1&nbsp;040</span><span class="hs-u">Kč</span></div>
+              <div class="hs-sub" id="splatkaSub">bezúročně · pevná po celou dobu splácení</div>
+            </div>
+            <div class="hs-box navr">
+              <div class="hs-lead" id="navrLead">Vrátí se vám za</div>
+              <div class="hs-num small"><span id="navratnost">11</span> <span class="hs-u" id="navratnostJedn">let</span></div>
+              <div class="hs-sub" id="navrSub">pak už elektrárna jen vydělává</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HLAVNÍ POROVNÁNÍ: TEĎ vs. S FOTOVOLTAIKOU -->
+        <div class="bigcmp">
+          <div class="bigcmp-h">Kolik za elektřinu platíte teď a kolik s fotovoltaikou</div>
+          <div class="bigcmp-grid">
+            <div class="bc-card now">
+              <div class="bc-tag">Teď platíte</div>
+              <div class="bc-big" id="nowMes">2&nbsp;800 Kč</div>
+              <div class="bc-per">měsíčně</div>
+              <div class="bc-year">to je <b id="nowRok">33&nbsp;600 Kč</b> ročně</div>
+            </div>
+            <div class="bc-arrow">→</div>
+            <div class="bc-card fve">
+              <div class="bc-tag">S fotovoltaikou</div>
+              <div class="bc-big" id="fveMes">693 Kč</div>
+              <div class="bc-per">splátka + průměrný dokup ze sítě</div>
+              <div class="bc-year">to je <b id="fveRok">8&nbsp;316 Kč</b> ročně</div>
+              <div class="bc-note">elektřinu si přes den vyrábíte sami</div>
+            </div>
+          </div>
+
+          <!-- ROZPIS details -->
+          <details class="fve-details">
+            <summary class="fve-details-sum">
+              <span class="fds-ico">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              </span>
+              <span>Z čeho se skládá měsíční platba</span>
+              <span class="fds-arr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </summary>
+            <div class="fds-body">
+<!-- ROZPIS: z čeho se skládá platba s FV (celoroční průměr — sedí s číslem výše) -->
+          <div class="fve-breakdown">
+            <div class="fb-row">
+              <span class="fb-l"><span class="fb-dot spl"></span><span class="fb-lab">Splátka elektrárny <span class="fb-hint">bezúročně — pořád stejná částka</span></span></span>
+              <span class="fb-val" id="fbSplatka">693 Kč</span>
+            </div>
+            <div class="fb-row">
+              <span class="fb-l"><span class="fb-dot dokup"></span><span class="fb-lab">Dokup ze sítě <span class="fb-hint">průměr; reálně jen pár zimních měsíců</span></span></span>
+              <span class="fb-val" id="fbDokup">280 Kč</span>
+            </div>
+            <div class="fb-row fb-sum">
+              <span class="fb-l"><span class="fb-lab"><b>Celkem měsíčně s fotovoltaikou</b></span></span>
+              <span class="fb-val" id="fbCelkem">973 Kč</span>
+            </div>
+            <div class="fb-note">Číslo „S fotovoltaikou“ výše i vaše úspora počítají s tímto <b>celoročním průměrem</b>.</div>
+          </div>
+
+
+
+          <!-- POKRYTÍ SPOTŘEBY (hrubý odhad jako rozmezí) -->
+          <div class="bc-kwh">
+            <div class="kwh-l" style="flex:1">
+              <div class="kwh-big">cca <span id="pokryti">70–90</span> %</div>
+              <div class="kwh-lab">vaší roční spotřeby pokryje vlastní elektrárna <span class="kwh-hint">(přesně záleží na střeše, orientaci a sklonu — spočítáme na místě)</span></div>
+            </div>
+          </div>
+            </div>
+          </details>
+
+
+          <!-- VÝVOJ CEN ENERGIÍ VS. SPLÁTKA FV -->
+          <div class="price-chart-block" id="priceChartBlock">
+            <div class="pcb-header">
+              <div class="pcb-title">Vývoj cen energií oproti měsíční splátce za FV</div>
+              <div class="pcb-sub">Ceny energií rostou každý rok. Vaše splátka ne.</div>
+            </div>
+            <div class="pcb-tbl">
+              <div class="pcb-th"><span>Rok</span><span>Energie bez FV</span><span>S fotovoltaikou</span></div>
+              <div class="pcb-tr"><span>Dnes</span><span class="e-val" id="ptNow">—</span><span class="s-val" id="ptSpl">—</span></div>
+              <div class="pcb-tr"><span>Za 5 let</span><span class="e-val" id="pt5">—</span><span class="s-val" id="ptSpl5">—</span></div>
+              <div class="pcb-tr"><span>Za 10 let</span><span class="e-val" id="pt10">—</span><span class="s-val" id="ptSpl10">—</span></div>
+              <div class="pcb-tr pcb-done"><span>Po splacení</span><span class="e-val" id="pt15">—</span><span class="s-free">✓ splaceno — jen vlastní elektřina</span></div>
+            </div>
+            <div class="pcb-note">Ceny energií: konzervativní odhad +5 %/rok; reálně v ČR rostly průměrně ~10 %/rok (Eurostat).</div>
+          </div>
+
+          <!-- ZISK / ZTRÁTA (skrytý – data pro JS) -->
+          <div class="bc-result" id="bcResult" style="display:none">
+            <span class="bcr-lab">Co ušetříte každý měsíc</span>
+            <span class="bcr-val" id="ziskMes">+ 2&nbsp;007 Kč</span>
+            <span class="bcr-year">za rok <b id="ziskRok">+ 24&nbsp;080 Kč</b></span>
+            <div class="bcr-table">
+              <div class="bcr-tr"><span>Dnes</span><span id="cmpNow">— Kč</span><span id="cmpSpl" class="spl-fixed">— Kč</span></div>
+              <div class="bcr-tr"><span>Za 5 let</span><span id="cmp5">— Kč</span><span id="cmpSpl5" class="spl-fixed">— Kč</span></div>
+              <div class="bcr-tr"><span>Za 10 let</span><span id="cmp10">— Kč</span><span id="cmpSpl10" class="spl-fixed">— Kč</span></div>
+              <div class="bcr-tr highlight"><span>Za 15 let</span><span id="cmp15">— Kč</span><span class="spl-free">✓ splaceno</span></div>
+            </div>
+          </div>
+<!-- SLIDER -->
+        <div class="scard scard-savings">
+          <div class="scard-ttl">Kolik celkem ušetříte na elektrině za…</div>
+          <div class="spills">
+            <button class="spill on" data-yr="1">1 rok</button>
+            <button class="spill" data-yr="5">5 let</button>
+            <button class="spill" data-yr="10">10 let</button>
+            <button class="spill" data-yr="15">15 let</button>
+            <button class="spill" data-yr="20">20 let</button>
+            <button class="spill" data-yr="25">25 let</button>
+          </div>
+          <input type="range" class="srange" id="sliderEl" min="1" max="25" value="1" step="1">
+          <div class="sresult">
+            <div class="sres-lbl" id="slLbl">Za 1 rok ušetříte na elektrině</div>
+            <div class="sres-val pos" id="slVal">— Kč</div>
+          </div>
+          <div class="sbar-wrap"><div class="sbar-fill" id="slFill"></div></div>
+          <div class="sbar-txt" id="slTxt"></div>
+        </div>
+
+        <!-- INFLACE DATA (skryto – pro JS) -->
+        <div style="display:none">
+          <span id="inflSplatka">0</span>
+          <span id="inflDnes">0</span>
+          <span id="infl10">0</span>
+          <span id="inflRozdil">0</span>
+        </div>
+
+        
+
+        
+        
+
+<p class="disc">Orientační výpočet pro představu úspory. Počítá s bezúročným úvěrem (0 %) na 10 let a celoročním průměrem výroby. Sezónní doplatky jsou odhad — přesnou nabídku připravíme zdarma na míru.</p>
+
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- LEAD -->
+<section class="lead-sec" id="kontakt">
+  <div class="wrap">
+    <div class="lead-eyebrow">
+      <div class="lead-eyebrow-title">Získejte <span class="hl">nabídku na míru</span> zdarma</div>
+      <p class="lead-eyebrow-sub">Nechte nám kontakt a během 24 hodin vám připravíme přesný výpočet pro váš dům.</p>
+    </div>
+    <div class="lead-card">
+      <!-- Benefity -->
+      <ul class="benefits">
+        <li class="benefit-item">
+          <span class="b-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </span>
+          <div class="benefit-text">
+            <div class="benefit-title">Odpovíme do 24 hodin</div>
+            <div class="benefit-desc">Zkušený poradce vás kontaktuje a společně projdete výpočet přesně pro váš dům.</div>
+          </div>
+        </li>
+        <li class="benefit-item">
+          <span class="b-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+          </span>
+          <div class="benefit-text">
+            <div class="benefit-title">Servis a podpora i po instalaci</div>
+            <div class="benefit-desc">Montáží to pro nás nekončí. Jsme tu, když přijdou otázky nebo problémy — vzdálená diagnostika, rychlý zásah.</div>
+          </div>
+        </li>
+        <li class="benefit-item">
+          <span class="b-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </span>
+          <div class="benefit-text">
+            <div class="benefit-title">Montáž na klíč od A do Z</div>
+            <div class="benefit-desc">Od projektu a povolení po připojení a nastavení — vlastní montážní tým OBROKOV.</div>
+          </div>
+        </li>
+        <li class="benefit-item">
+          <span class="b-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </span>
+          <div class="benefit-text">
+            <div class="benefit-title">Vlastní baterie OBK + střídače DEYE</div>
+            <div class="benefit-desc">Prémiové komponenty s garancí servisu. LiFePO₄ technologie s aktivním balancováním BMS.</div>
+          </div>
+        </li>
+        <li class="benefit-item">
+          <span class="b-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </span>
+          <div class="benefit-text">
+            <div class="benefit-title">Stovky spokojených rodin v ČR</div>
+            <div class="benefit-desc">Realizujeme fotovoltaiku pro domácnosti i firmy. Přátelský přístup, rychlá realizace.</div>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Formulář -->
+      <div class="lead-right">
+        <div class="lform-title">Nezávazná poptávka</div>
+        <div class="lform-sub">Vyplňte formulář — zavoláme vám a vše vysvětlíme.</div>
+        <form class="lform" id="leadForm" onsubmit="submitForm(event);return false;">
+          <div class="lf-row">
+            <div class="lf-field">
+              <label class="lf-lbl">Jméno a příjmení</label>
+              <input class="lf-inp" type="text" id="fName" placeholder="Jan Novák" required>
+            </div>
+          </div>
+          <div class="lf-row">
+            <div class="lf-field">
+              <label class="lf-lbl">Telefon</label>
+              <div class="lf-phone">
+                <span class="lf-pfx">CZ +420</span>
+                <input class="lf-inp" type="tel" id="fPhone" placeholder="773 622 985" required>
+              </div>
+            </div>
+          </div>
+          <div class="lf-row">
+            <div class="lf-field">
+              <label class="lf-lbl">E-mail</label>
+              <input class="lf-inp" type="email" id="fEmail" placeholder="jan@email.cz" required>
+            </div>
+          </div>
+          <div class="lf-row">
+            <div class="lf-field addr-wrap">
+              <label class="lf-lbl">Adresa nebo obec</label>
+              <input class="lf-inp" type="text" id="addrInput" placeholder="Např. Hlavní 12, Brno" autocomplete="off">
+              <span style="font-size:11.5px;color:rgba(255,255,255,.45);margin-top:4px">Vyberte obec ze seznamu, poté doplňte číslo popisné</span>
+              <div class="addr-list" id="addrList"></div>
+            </div>
+          </div>
+          <input type="hidden" id="h_navr"><input type="hidden" id="h_usp">
+          <input type="hidden" id="h_mes"><input type="hidden" id="h_vstupy">
+          <input type="hidden" id="h_navrh">
+          <button type="submit" class="lf-btn">
+            <span>Chci nabídku zdarma</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <p class="lf-note">Odesláním souhlasíte se zpracováním osobních údajů za účelem vypracování nabídky.</p>
+        </form>
+        <div class="lf-sent" id="sentMsg" style="display:none">
+          <div class="lf-sent-ico">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <h3>Odesláno!</h3>
+          <p>Ozveme se vám do 24 hodin.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-inner">
+      <img class="f-logo" src="data:image/png;base64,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" alt="OBROKOV s.r.o.">
+      <div class="f-divider"></div>
+      <p class="f-tagline">
+        <strong style="color:#c8d8e8">OBROKOV s.r.o.</strong> &nbsp;·&nbsp; Fotovoltaika &nbsp;·&nbsp; Baterie LiFePO₄ &nbsp;·&nbsp; Energetická řešení<br>
+        Kontaktní osoba: <strong style="color:#c8d8e8">Dušan Zvěřina</strong> &nbsp;·&nbsp;
+        <a href="tel:+420773622985">+420 773 622 985</a> &nbsp;·&nbsp; <a href="https://shop.obrokov.cz" target="_blank">shop.obrokov.cz</a> &nbsp;·&nbsp; <a href="https://obrokov.cz" target="_blank">obrokov.cz</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---------------- VÝPOČETNÍ LOGIKA (interní, skrytá) ----------------
+let CURRENT_MODE = 'B';
+const fmt = n => Math.round(n).toLocaleString('cs-CZ');
+const tisice = n => Math.round(n/1000)*1000;
+function jednRok(n){ if(n===1) return 'rok'; if(n>=2&&n<=4) return 'roky'; return 'let'; }
+
+function navrhni(spotreba){
+  const BAL=[
+    {max:3000, kwp:6,  cena:270000, cenaStrid:44000, vyrobaNaKwp:950},
+    {max:5000, kwp:10, cena:310000, cenaStrid:44000, vyrobaNaKwp:950},
+    {max:8000, kwp:10, cena:345000, cenaStrid:44000, vyrobaNaKwp:950},
+    {max:1e9,  kwp:15, cena:400000, cenaStrid:50000, vyrobaNaKwp:950},
+  ];
+  const b=BAL.find(b=>spotreba<=b.max);
+  return {kwp:b.kwp, cena:b.cena, cenaStrid:b.cenaStrid, vyrobaNaKwp:b.vyrobaNaKwp};
+}
+
+function prepocet(){
+  let spotreba, cenaEl, cena, kwp, vyrobaNaKwp, vymenaStrid, ROKY;
+
+  if(CURRENT_MODE === 'A'){
+    // ---- REŽIM A: UŽ MÁM NABÍDKU ----
+    cena = Math.max(50000, +document.getElementById('aCena').value||250000);
+    kwp = Math.max(1, +document.getElementById('aKwp').value||8);
+    spotreba = Math.max(1000, +document.getElementById('aSpotreba').value||5000);
+    const aVT = +document.getElementById('aCenaVT').value||6;
+    const aNT = +document.getElementById('aCenaNT').value||4.5;
+    const aPodilNT = (typeof window.aPodilNT === 'number') ? window.aPodilNT : 0.40;
+    cenaEl = (aVT*(1-aPodilNT) + aNT*aPodilNT); // vážený průměr ceny
+    vyrobaNaKwp = 950;
+    vymenaStrid = kwp<=10?44000 : kwp<=15?50000 : 67000; // odhad pro graf/model
+  } else {
+    // ---- REŽIM B: CHCI FOTOVOLTAIKU (interní návrh) ----
+    spotreba = Math.max(1000, +document.getElementById('spotreba').value||4000);
+    const cenaVT = +document.getElementById('cenaVT').value||6;
+    const cenaNT = +document.getElementById('cenaNT').value||4.5;
+    const podilNT = (typeof window.podilNT === 'number') ? window.podilNT : 0.40;
+    const podilVT = 1 - podilNT;
+    cenaEl = (cenaVT*podilVT + cenaNT*podilNT); // vážený průměr ceny
+    // návrh dimenzujeme na realistickou spotřebu (min. 3000 kWh) — pod tím by FVE
+    // byla zbytečně předimenzovaná a čísla by vypadala nereálně.
+    const spotrebaNavrh = Math.max(1000, spotreba);
+    const n = navrhni(spotrebaNavrh);
+    cena = n.cena;
+    kwp = n.kwp;
+    vyrobaNaKwp = n.vyrobaNaKwp;
+    vymenaStrid = n.cenaStrid;
+  }
+
+  // ----- DOBA SPLÁCENÍ: pevně 10 let (bezúročně), bez posuvníku -----
+  ROKY = 10;
+
+  const vyroba = kwp * vyrobaNaKwp;               // kWh/rok
+  const vyuziti = 0.90;
+  const usporaKwh = Math.min(vyroba*vyuziti, spotreba);
+  const zbytekKwh = Math.max(0, spotreba - usporaKwh);
+
+  const rocniUsporaDnes = usporaKwh * cenaEl;     // co ušetří dnes (Kč/rok)
+  const rocniUcetDnes = spotreba * cenaEl;        // dnešní účet
+
+  // bezúročný úvěr na ROKY let (0 % úrok) — splátka = cena / (ROKY*12)
+  const splatkaRok = cena/ROKY;
+  const splatkaMes = cena/(ROKY*12);
+
+  // ----- jednotlivé položky -----
+  // hodnota elektřiny, kterou si sami vyrobíte a spotřebujete (tolik byste jinak zaplatili síti)
+  const vyrobaHodnotaRok = usporaKwh * cenaEl;
+  const vyrobaHodnotaMes = vyrobaHodnotaRok/12;
+  const dokupRok = zbytekKwh * cenaEl;            // dokup elektřiny ze sítě (Kč/rok)
+  const dokupMes = dokupRok/12;
+
+  // ----- SEZÓNNÍ DOPLATEK ZA SÍŤ (odhad) -----
+  // V zimě (listopad–únor, ~4 měsíce) FVE vyrobí málo → většina dokupu padne sem.
+  // V létě (březen–říjen, ~8 měsíců) je dokup malý, ale NIKDY není nula
+  // (ráno, večer, zataženo) → vždy započítáme malý letní doplatek.
+  const dokupRokTotal = zbytekKwh * cenaEl;       // roční dokup ze sítě (Kč)
+  const ucetMesPrum = rocniUcetDnes/12;           // dnešní průměrný měsíční účet (strop)
+  const dokupZimaPodil = 0.80;                    // ~80 % dokupu padne do zimy
+  // léto: minimálně malá částka, ale nikdy víc než dnešní měsíční účet
+  const dokupLetoMin = (spotreba/12) * 0.10 * cenaEl; // ~10 % měsíční spotřeby v létě dokoupíte
+  let dokupLetoMes = Math.max(dokupLetoMin, (dokupRokTotal*(1-dokupZimaPodil))/8);
+  // zima dopočítá zbytek tak, aby roční součet seděl na celkový dokup
+  let dokupZimaMes = Math.max(0, (dokupRokTotal - dokupLetoMes*8)/4);
+  if(dokupZimaMes < dokupLetoMes) dokupZimaMes = dokupLetoMes*1.4; // zima je vždy vyšší než léto
+  // STROP: s fotovoltaikou nikdy neplatíte za síť víc, než platíte teď celý účet.
+  // Zimní dokup tedy omezíme na dnešní průměrný měsíční účet (jinak by to vypadalo nesmyslně).
+  dokupZimaMes = Math.min(dokupZimaMes, ucetMesPrum);
+  dokupLetoMes = Math.min(dokupLetoMes, dokupZimaMes); // léto nikdy víc než zima
+  const dokupMesPrumer = (dokupZimaMes*4 + dokupLetoMes*8)/12;     // celoroční průměr na měsíc
+
+  // co platíte TEĎ vs. S FOTOVOLTAIKOU
+  const bezFveMes = rocniUcetDnes/12;             // teď: celý účet za elektřinu
+  const bezFveRokV = rocniUcetDnes;
+  // s FV: měsíční splátka + celoroční průměr dokupu ze sítě
+  const sFveMes = splatkaMes + dokupMesPrumer;
+  const sFveRok = sFveMes*12;
+
+  // měsíční / roční čistá úspora (musí sedět: dnešní účet − to, co platíte s FV)
+  const cashMes = Math.max(0, bezFveMes - sFveMes);
+  const cashRok = cashMes*12;
+  // pokrytí spotřeby elektrárnou v %
+  const pokrytiPct = Math.round(usporaKwh/spotreba*100);
+
+  // sezónní rozložení skutečné úspory na energiích (FVE výroba v ČR)
+  // léto ~ 1.6× průměr, zima ~ 0.35× průměr
+  const usporaMesPrumer = rocniUsporaDnes/12;
+  const usporaLeto = usporaMesPrumer*1.6;
+  const usporaZima = usporaMesPrumer*0.35;
+
+  // model celkové úspory s mírným růstem cen 2,5 %/rok (konzervativní, obhajitelné)
+  const RUST = 0.05;
+  const MODEL_ROKY = 25; // horizont modelu pro návratnost a graf (životnost FVE)
+  let kumUspora = [0];   // kumulativní úspora na energiích (bez odečtu ceny)
+  let kumNet = [-cena];  // čistý zisk = úspora − cena (pro návratnost)
+  let navratnost = MODEL_ROKY;
+  let navrFound = false;
+  // celkové náklady za 25 let: pouze 1× výměna střídače (~13. rok). Servis NEPOČÍTÁME.
+  let kumNaklady = [0];
+  for(let r=1;r<=MODEL_ROKY;r++){
+    const usp = rocniUsporaDnes*Math.pow(1+RUST, r-1);
+    const naklRok = (r===13 ? vymenaStrid : 0);
+    kumNaklady[r] = (kumNaklady[r-1]||0) + naklRok;
+    kumUspora[r] = kumUspora[r-1] + usp - naklRok;
+    kumNet[r] = kumUspora[r] - cena;
+    if(!navrFound && kumUspora[r] >= cena){ navratnost = r; navrFound = true; }
+  }
+  const uspora25 = kumUspora[MODEL_ROKY] - cena;  // čistý zisk za 25 let (po výměně střídače)
+
+  // roční hodnoty
+  const bezFveRok = bezFveRokV;
+  const rozdilRok = cashRok;
+  // INFLACE: nejdřív nárůst za PRVNÍ rok (růst ceny elektřiny), pak inflace navrch.
+  const RUST_CENY = 0.05;                         // konzervativní růst ceny elektřiny / rok
+  const narustRok1 = bezFveMes*RUST_CENY;          // o kolik víc měsíčně už příští rok
+  const infl10 = bezFveMes*Math.pow(1+RUST_CENY, 10); // dnešní účet za 10 let s růstem
+
+  // ----- render -----
+  // POZITIVNÍ = elektrárna měsíčně vydělává (úspora ≥ 150 Kč) i se vrátí v ramci modelu
+  const pozitivni = (cashMes >= 150);
+  const vratiSe = navrFound; // model našel rok návratnosti do 25 let
+  // BUDOUCÍ VÝDĚLEK: kolik měsíčně ušetříte v roce návratnosti. Splátka končí v roce ROKY (10),
+  // návratnost je vždy >= 10, takže v roce návratnosti už žádná splátka není — zůstává jen dokup ze sítě,
+  // zatímco celkový účet ze sítě mezitím narostl. Používáme JEDINOU veličinu = navratnost (konzistentně všude).
+  const splatkaVRoceNavr = (navratnost <= ROKY) ? splatkaMes : 0; // po roce ROKY už splátka není
+  const budouciUsporaMes = Math.round(
+    bezFveMes*Math.pow(1+RUST_CENY, navratnost) - (splatkaVRoceNavr + dokupMesPrumer*Math.pow(1+RUST_CENY, navratnost))
+  );
+
+  // HERO box 1 — úspora / hodnota
+  const cashNumEl = document.getElementById('cashMes').parentElement; // .hs-num
+  if(pozitivni){
+    cashNumEl.classList.remove('text');
+    document.getElementById('cashLead').textContent = 'Ušetříte každý měsíc';
+    document.getElementById('cashMes').textContent = fmt(cashMes);
+    document.getElementById('cashUnit').style.display = '';
+    document.getElementById('cashSub').textContent = 'oproti tomu, co teď platíte za elektřinu';
+  } else {
+    cashNumEl.classList.add('text');
+    document.getElementById('cashLead').textContent = 'Vlastní zdroj energie';
+    document.getElementById('cashMes').textContent = 'za pevnou cenu';
+    document.getElementById('cashUnit').style.display = 'none';
+    document.getElementById('cashSub').textContent = 'splátka se nemění — a čím víc síť zdražuje, tím víc vyděláte';
+  }
+  // měsíční splátka
+  document.getElementById('splatkaMesHero').innerHTML = fmt(splatkaMes);
+  document.getElementById('splatkaSub').textContent = 'bezúročně · pevná po celou dobu splácení';
+  // návratnost zpět v hero
+  if(vratiSe){
+    document.getElementById('navrLead').textContent = 'Vrátí se vám za';
+    document.getElementById('navratnost').textContent = navratnost;
+    document.getElementById('navratnostJedn').textContent = jednRok(navratnost);
+    document.getElementById('navratnostJedn').style.display = '';
+    document.getElementById('navrSub').textContent = 'pak už elektrárna jen vydělává';
+  } else {
+    document.getElementById('navrLead').textContent = 'Životnost';
+    document.getElementById('navratnost').textContent = '25+';
+    document.getElementById('navratnostJedn').style.display = 'none';
+    document.getElementById('navrSub').textContent = 'elektrárna vyrábí bez problémů desítky let';
+  }
+  // HLAVNÍ POROVNÁNÍ: teď vs. s FV
+  document.getElementById('nowMes').textContent = fmt(bezFveMes)+' Kč';
+  document.getElementById('nowRok').textContent = fmt(bezFveRok)+' Kč';
+  document.getElementById('fveMes').textContent = fmt(sFveMes)+' Kč';
+  document.getElementById('fveRok').textContent = fmt(sFveRok)+' Kč';
+  // rozpis platby s FV: splátka + sezónní dokup
+  document.getElementById('fbSplatka').textContent = fmt(splatkaMes)+' Kč';
+  document.getElementById('fbDokup').textContent = fmt(dokupMesPrumer)+' Kč';
+  document.getElementById('fbCelkem').textContent = fmt(sFveMes)+' Kč';
+  // pokrytí (hrubý odhad jako rozmezí — závisí na střeše/orientaci)
+  const pokrytiLo = Math.max(40, pokrytiPct - 12);
+  const pokrytiHi = Math.min(95, pokrytiPct + 4);
+  document.getElementById('pokryti').textContent = pokrytiLo+'–'+pokrytiHi;
+  // ----- VÝSLEDEK: 3 scénáře (musí sedět: teď − s FV) -----
+  const bcRes = document.getElementById('bcResult');
+  const ziskMesEl = document.getElementById('ziskMes');
+  const ziskRokEl = document.getElementById('ziskRok');
+  const ziskYearWrap = document.querySelector('.bcr-year');
+  bcRes.classList.remove('loss','neutral');
+  ziskMesEl.classList.remove('small','soon');
+  // společný podřádek: teď X · s FV Y
+  if(document.getElementById('ziskSub')) document.getElementById('ziskSub').innerHTML =
+    'Teď platíte <b>'+fmt(bezFveMes)+' Kč</b> měsíčně · s fotovoltaikou <b>'+fmt(sFveMes)+' Kč</b> měsíčně';
+
+  if(pozitivni){
+    // — vydělává hned: zelený zisk
+    document.querySelector('.bcr-lab').innerHTML = 'Co ušetříte každý měsíc<small>oproti tomu, co dnes platíte za elektřinu — a čím víc síť zdražuje, tím víc ušetříte</small>';
+    ziskMesEl.textContent = '+ '+fmt(cashMes)+' Kč';
+    ziskRokEl.textContent = '+ '+fmt(cashRok)+' Kč';
+    ziskYearWrap.style.display = '';
+  } else {
+    // — kolem nuly dnes: místo ztráty prodáváme hodnotu + budoucí zisk (modrý blok)
+    bcRes.classList.add('neutral');
+    ziskYearWrap.style.display = 'none';
+    document.querySelector('.bcr-lab').innerHTML = 'Získáte <b>vlastní zdroj energie</b> za podobnou platbu jako dnes<small><b>Čím víc síť zdražuje, tím víc vyděláte</b> — splátka se už nemění</small>';
+    if(vratiSe){
+      ziskMesEl.classList.add('soon');
+      ziskMesEl.innerHTML = 'od '+navratnost+'. roku<br><span style="font-size:13px;font-weight:600;opacity:.95">vydělává</span><br><span style="font-size:17px;font-weight:800">'+fmt(budouciUsporaMes)+' Kč/měs</span>';
+      if(document.getElementById('ziskSub')) document.getElementById('ziskSub').innerHTML =
+        'Teď platíte <b>'+fmt(bezFveMes)+' Kč</b> · s fotovoltaikou <b>'+fmt(sFveMes)+' Kč</b> měsíčně. '+
+        'Splátka zůstává pevná, ale síť každý rok zdražuje — od <b>'+navratnost+'. roku</b> začnete vydělávat.';
+    } else {
+      ziskMesEl.classList.add('small');
+      ziskMesEl.innerHTML = '✓';
+      if(document.getElementById('ziskSub')) document.getElementById('ziskSub').innerHTML =
+        'Teď platíte <b>'+fmt(bezFveMes)+' Kč</b> · s fotovoltaikou <b>'+fmt(sFveMes)+' Kč</b> měsíčně. '+
+        'Splátka zůstává pevná, ale elektřina ze sítě každý rok zdražuje — proto se vám elektrárna do budoucna stále víc vyplatí.';
+    }
+  }
+  // INFLACE: splátka pořád stejná (reálná hodnota klesá) + růst ceny sítě
+  const splatkaTxt = fmt(splatkaMes)+' Kč';
+  document.getElementById('inflSplatka').textContent = splatkaTxt;
+  document.getElementById('inflDnes').textContent = fmt(bezFveMes)+' Kč';
+  document.getElementById('infl10').textContent = fmt(infl10)+' Kč';
+  document.getElementById('inflRozdil').textContent = fmt(infl10-bezFveMes)+' Kč';
+
+
+  // skryté pole pro formulář
+  document.getElementById('h_navr').value = navratnost+' '+jednRok(navratnost);
+  document.getElementById('h_usp').value = fmt(uspora25)+' Kč';
+  document.getElementById('h_mes').value = fmt(cashMes)+' Kč';
+  document.getElementById('h_vstupy').value = `režim ${CURRENT_MODE==='A'?'mám nabídku':'chci FV'} · spotřeba ${spotreba} kWh · cena el. ${cenaEl.toFixed(2)} Kč/kWh · doba ${ROKY} let`;
+  document.getElementById('h_navrh').value = `${kwp} kWp · cena ${fmt(cena)} Kč · splátka ${fmt(splatkaMes)} Kč/měs`;
+
+
+  // Pro slider
+  window._cumSav = kumUspora;
+  window._cena = cena;
+  window._splatkaMes = splatkaMes;
+  window._rokySpla = ROKY;
+  // --- TABULKA VÝVOJE CEN ---
+  const RUST_T = RUST_CENY; // konzistentní s modelem (0.05/rok)
+  const setEl = (id, val) => { const e=document.getElementById(id); if(e) e.textContent=val; };
+  setEl('cmpNow', fmt(bezFveMes)+' Kč'); setEl('cmp5', fmt(bezFveMes*Math.pow(1+RUST_T,5))+' Kč');
+  setEl('cmp10',  fmt(bezFveMes*Math.pow(1+RUST_T,10))+' Kč');
+  setEl('cmp15',  fmt(bezFveMes*Math.pow(1+RUST_T,11))+' Kč');
+  setEl('cmpSpl',  fmt(splatkaMes)+' Kč'); setEl('cmpSpl5', fmt(splatkaMes)+' Kč');
+  setEl('cmpSpl10', fmt(splatkaMes)+' Kč');
+  // nová tabulka pcb
+  const ptRows=[
+    {id:'ptNow',  splId:'ptSpl',  val:bezFveMes},
+    {id:'pt5',    splId:'ptSpl5', val:bezFveMes*Math.pow(1+RUST_T,5)},
+    {id:'pt10',   splId:'ptSpl10',val:bezFveMes*Math.pow(1+RUST_T,10)},
+  ];
+  ptRows.forEach((r,i)=>{
+    setEl(r.id, fmt(r.val)+' Kč');
+    setEl(r.splId, fmt(splatkaMes)+' Kč');
+    const tr=document.getElementById(r.id)?.closest('.pcb-tr');
+    if(tr){
+      tr.classList.remove('pcb-losing','pcb-winning');
+      if(r.val < splatkaMes) tr.classList.add('pcb-losing');
+      else tr.classList.add('pcb-winning');
+    }
+  });
+  setEl('pt15',   fmt(bezFveMes*Math.pow(1+RUST_T,11))+' Kč');
+  updSlider(parseInt(document.getElementById('sliderEl')?.value||1));
+}
+
+// ---------------- GRAF: Čistý zisk v čase (z mínusu do plusu) ----------------
+function vykresliGraf(kumNet, navratnost){
+  const cv = document.getElementById('graf');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  if(!ctx) return;
+  const DPR = window.devicePixelRatio || 1;
+  const W = (cv.offsetWidth > 0 ? cv.offsetWidth : (cv.parentElement ? cv.parentElement.offsetWidth : 0)) || 600;
+  const H = 300;
+  cv.width = W * DPR; cv.height = H * DPR;
+  cv.style.width = '100%'; cv.style.height = H + 'px';
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.clearRect(0,0,W,H);
+
+  const padL = 64, padR = 16, padT = 22, padB = 38;
+  const plotW = W-padL-padR, plotH = H-padT-padB;
+  const ROKY = 25;
+
+  const minV = Math.min(0, kumNet[0]);          // začíná v mínusu (−cena)
+  const maxV = Math.max(0, kumNet[ROKY]);       // končí v plusu
+  const range = (maxV - minV) || 1;
+  const pad = range*0.08;
+  const lo = minV - pad, hi = maxV + pad;
+
+  const x = r => padL + (r/ROKY)*plotW;
+  const y = v => padT + plotH - ((v-lo)/(hi-lo))*plotH;
+  const y0 = y(0);  // nulová linka
+
+  // ---- mřížka + osa Y ----
+  ctx.font = '11px Inter, sans-serif';
+  const fmtK = v => {
+    const a = Math.abs(v);
+    const s = v<0 ? '−' : (v>0?'+':'');
+    if(a>=1e6) return s+(a/1e6).toFixed(1)+' mil';
+    return s+Math.round(a/1000)+' tis';
+  };
+  const steps = 4;
+  for(let i=0;i<=steps;i++){
+    const v = lo + (hi-lo)*i/steps;
+    const yy = y(v);
+    ctx.strokeStyle = 'rgba(20,40,70,.08)'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(padL,yy); ctx.lineTo(W-padR,yy); ctx.stroke();
+    ctx.fillStyle='#8a96a8'; ctx.textAlign='right';
+    ctx.fillText(fmtK(v), padL-8, yy+4);
+  }
+  // osa X
+  ctx.fillStyle='#8a96a8'; ctx.textAlign='center';
+  for(const r of [0,5,10,15,20,25]) ctx.fillText(String(r), x(r), H-14);
+  ctx.textAlign='right'; ctx.fillText('roky', W-padR, H-2);
+
+  // ---- plocha pod křivkou: červená (mínus) + zelená (plus) ----
+  // červená plocha mezi křivkou a nulou, kde je záporná
+  function plocha(barvaTop, barvaBot, kladne){
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(padL, kladne?padT:y0, plotW, kladne?(y0-padT):(padT+plotH-y0));
+    ctx.clip();
+    const g = ctx.createLinearGradient(0,padT,0,padT+plotH);
+    g.addColorStop(0,barvaTop); g.addColorStop(1,barvaBot);
+    ctx.beginPath();
+    ctx.moveTo(x(0), y0);
+    for(let r=0;r<=ROKY;r++) ctx.lineTo(x(r), y(kumNet[r]));
+    ctx.lineTo(x(ROKY), y0);
+    ctx.closePath();
+    ctx.fillStyle=g; ctx.fill();
+    ctx.restore();
+  }
+  plocha('rgba(245,146,30,.26)','rgba(245,146,30,.03)', false); // mínus oblast (oranžová)
+  plocha('rgba(28,168,102,.26)','rgba(28,168,102,.02)', true);  // plus oblast (zelená)
+
+  // ---- nulová linka (zlom z mínusu do plusu) ----
+  ctx.strokeStyle='rgba(20,40,70,.28)'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(padL,y0); ctx.lineTo(W-padR,y0); ctx.stroke();
+
+  // ---- křivka: oranžová dokud je v mínusu, zelená jakmile překročí nulu ----
+  ctx.lineWidth=3; ctx.lineJoin='round'; ctx.lineCap='round';
+  for(let r=0;r<ROKY;r++){
+    ctx.beginPath();
+    ctx.moveTo(x(r), y(kumNet[r]));
+    ctx.lineTo(x(r+1), y(kumNet[r+1]));
+    ctx.strokeStyle = (kumNet[r+1] >= 0) ? '#1ca866' : '#f5921e';
+    ctx.stroke();
+  }
+
+  // ---- bod návratnosti (kde křivka protíná nulu) ----
+  if(navratnost<=ROKY){
+    const bx = x(navratnost), by = y0;
+    ctx.setLineDash([4,4]); ctx.strokeStyle='rgba(255,157,18,.55)'; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(bx, padT); ctx.lineTo(bx, H-padB); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(bx,by,7,0,Math.PI*2);
+    ctx.fillStyle='#ffffff'; ctx.fill();
+    ctx.lineWidth=3; ctx.strokeStyle='#f5921e'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(bx,by,3,0,Math.PI*2); ctx.fillStyle='#f5921e'; ctx.fill();
+    ctx.fillStyle='#e07d00'; ctx.font='700 12px Sora, sans-serif'; ctx.textAlign='center';
+    ctx.fillText('zaplaceno · '+navratnost+'. rok', bx, padT-7);
+  }
+
+  // popisky oblastí
+  ctx.font='600 11px Inter, sans-serif'; ctx.textAlign='left';
+  ctx.fillStyle='rgba(224,125,0,.9)';
+  ctx.fillText('ještě se splácí', x(0.3), y0+16);
+  ctx.fillStyle='rgba(19,149,90,.95)';
+  ctx.fillText('čistý zisk', x(navratnost<=ROKY?navratnost+0.4:18), y0-9);
+}
+
+// ===== GRAF VÝVOJE CEN ENERGIÍ vs. SPLÁTKA =====
+function vykresliCenovyGraf(bezFveMes, splatkaMes, ROKY) {
+  const cv = document.getElementById('priceCmpChart');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  const DPR = window.devicePixelRatio || 1;
+  const W = cv.parentElement.offsetWidth || 800;
+  const H = 260;
+  cv.width = W * DPR; cv.height = H * DPR;
+  cv.style.width = '100%'; cv.style.height = H + 'px';
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.clearRect(0,0,W,H);
+
+  const RUST = 0.03; // konzervativní 3%/rok
+  const YEARS = 15;
+  const padL=62, padR=20, padT=18, padB=42;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+
+  // Data
+  const energieData = [];
+  const splatkaData = [];
+  for(let y=0;y<=YEARS;y++){
+    energieData.push(bezFveMes * Math.pow(1+RUST, y));
+    splatkaData.push(y < ROKY ? splatkaMes : 0);
+  }
+  const allVals = [...energieData, splatkaMes];
+  const maxV = Math.max(...allVals) * 1.15;
+  const minV = 0;
+  const range = maxV - minV;
+
+  const xPos = y => padL + (y/YEARS)*plotW;
+  const yPos = v => padT + plotH - ((v-minV)/range)*plotH;
+
+  // Mřížka
+  ctx.strokeStyle='rgba(0,0,0,0.06)'; ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){
+    const v = minV + (range/4)*i;
+    const y = yPos(v);
+    ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(padL+plotW,y); ctx.stroke();
+    ctx.fillStyle='#999'; ctx.font=`${11*DPR/DPR}px Inter,sans-serif`; ctx.textAlign='right';
+    ctx.fillText(Math.round(v).toLocaleString('cs-CZ')+' Kč', padL-8, y+4);
+  }
+
+  // X osy - roky
+  ctx.fillStyle='#999'; ctx.textAlign='center'; ctx.font='11px Inter,sans-serif';
+  [0,3,5,7,10,ROKY,15].filter((v,i,a)=>a.indexOf(v)===i).forEach(y=>{
+    const x = xPos(y);
+    ctx.fillText('rok '+y, x, padT+plotH+18);
+    ctx.strokeStyle='rgba(0,0,0,0.08)'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(x,padT); ctx.lineTo(x,padT+plotH); ctx.stroke();
+  });
+
+  // Oblast pod energiemi (oranžová průhledná)
+  ctx.beginPath();
+  ctx.moveTo(xPos(0), yPos(energieData[0]));
+  for(let y=1;y<=YEARS;y++) ctx.lineTo(xPos(y), yPos(energieData[y]));
+  ctx.lineTo(xPos(YEARS), yPos(0)); ctx.lineTo(xPos(0), yPos(0)); ctx.closePath();
+  ctx.fillStyle='rgba(245,146,30,0.08)'; ctx.fill();
+
+  // Čára energií (oranžová)
+  ctx.beginPath(); ctx.strokeStyle='#f5921e'; ctx.lineWidth=3; ctx.lineJoin='round';
+  energieData.forEach((v,y)=>{ y===0?ctx.moveTo(xPos(y),yPos(v)):ctx.lineTo(xPos(y),yPos(v)); });
+  ctx.stroke();
+
+  // Splátka (modrá přerušovaná – jen po dobu splácení)
+  ctx.beginPath(); ctx.strokeStyle='#4a90d9'; ctx.lineWidth=2.5;
+  ctx.setLineDash([7,4]);
+  for(let y=0;y<=ROKY;y++){
+    y===0?ctx.moveTo(xPos(y),yPos(splatkaMes)):ctx.lineTo(xPos(y),yPos(splatkaMes));
+  }
+  ctx.stroke(); ctx.setLineDash([]);
+
+  // Po splacení - zelená oblast
+  ctx.beginPath();
+  ctx.moveTo(xPos(ROKY), yPos(energieData[ROKY]));
+  for(let y=ROKY;y<=YEARS;y++) ctx.lineTo(xPos(y), yPos(energieData[y]));
+  ctx.lineTo(xPos(YEARS), yPos(0)); ctx.lineTo(xPos(ROKY), yPos(0)); ctx.closePath();
+  ctx.fillStyle='rgba(52,209,126,0.15)'; ctx.fill();
+
+  // Svislá čára v roce splacení
+  ctx.strokeStyle='rgba(52,209,126,0.7)'; ctx.lineWidth=2; ctx.setLineDash([5,3]);
+  ctx.beginPath(); ctx.moveTo(xPos(ROKY),padT); ctx.lineTo(xPos(ROKY),padT+plotH); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Label "Splaceno"
+  ctx.fillStyle='#34d17e'; ctx.font='bold 12px Inter,sans-serif'; ctx.textAlign='left';
+  ctx.fillText('✓ splaceno', xPos(ROKY)+6, padT+22);
+}
+
+
+// ---------------- CHIPS (spotřeba) ----------------
+document.querySelectorAll('#chipRow .chip').forEach(ch=>{
+  ch.addEventListener('click', ()=>{
+    document.querySelectorAll('#chipRow .chip').forEach(c=>c.classList.remove('active'));
+    ch.classList.add('active');
+    document.getElementById('spotreba').value = ch.dataset.v;
+    prepocet();
+  });
+});
+document.getElementById('spotreba').addEventListener('input', ()=>{
+  const v = +document.getElementById('spotreba').value;
+  document.querySelectorAll('#chipRow .chip').forEach(c=>{
+    c.classList.toggle('active', +c.dataset.v === v);
+  });
+  prepocet();
+});
+// chips spotřeby v Panel A
+document.querySelectorAll('#aChipRow .chip').forEach(ch=>{
+  ch.addEventListener('click', ()=>{
+    document.querySelectorAll('#aChipRow .chip').forEach(c=>c.classList.remove('active'));
+    ch.classList.add('active');
+    document.getElementById('aSpotreba').value = ch.dataset.av;
+    prepocet();
+  });
+});
+document.getElementById('aSpotreba').addEventListener('input', ()=>{
+  const v = +document.getElementById('aSpotreba').value;
+  document.querySelectorAll('#aChipRow .chip').forEach(c=>{
+    c.classList.toggle('active', +c.dataset.av === v);
+  });
+  prepocet();
+});
+
+// ---------------- CHIPS (nízký tarif NT) ----------------
+window.podilNT = 0.40;
+const ntCustom = document.getElementById('ntCustom');
+const ntPct = document.getElementById('ntPct');
+document.querySelectorAll('#ntRow .chip').forEach(ch=>{
+  ch.addEventListener('click', ()=>{
+    document.querySelectorAll('#ntRow .chip').forEach(c=>c.classList.remove('active'));
+    ch.classList.add('active');
+    if(ch.dataset.nt === 'custom'){
+      ntCustom.classList.add('show');
+      window.podilNT = Math.min(1, Math.max(0, (+ntPct.value||0)/100));
+    } else {
+      ntCustom.classList.remove('show');
+      window.podilNT = (+ch.dataset.nt)/100;
+    }
+    prepocet();
+  });
+});
+ntPct.addEventListener('input', ()=>{
+  window.podilNT = Math.min(1, Math.max(0, (+ntPct.value||0)/100));
+  prepocet();
+});
+
+// ---------------- CHIPS (nízký tarif NT) — režim A ----------------
+window.aPodilNT = 0.40;
+const aNtCustom = document.getElementById('aNtCustom');
+const aNtPct = document.getElementById('aNtPct');
+document.querySelectorAll('#aNtRow .chip').forEach(ch=>{
+  ch.addEventListener('click', ()=>{
+    document.querySelectorAll('#aNtRow .chip').forEach(c=>c.classList.remove('active'));
+    ch.classList.add('active');
+    if(ch.dataset.nt === 'custom'){
+      aNtCustom.classList.add('show');
+      window.aPodilNT = Math.min(1, Math.max(0, (+aNtPct.value||0)/100));
+    } else {
+      aNtCustom.classList.remove('show');
+      window.aPodilNT = (+ch.dataset.nt)/100;
+    }
+    prepocet();
+  });
+});
+aNtPct.addEventListener('input', ()=>{
+  window.aPodilNT = Math.min(1, Math.max(0, (+aNtPct.value||0)/100));
+  prepocet();
+});
+
+// ---------------- ADDRESS AUTOCOMPLETE (Nominatim) ----------------
+let addrTimer=null;
+const addrInput=document.getElementById('addrInput');
+const addrList=document.getElementById('addrList');
+
+function formatAddr(d){
+  const a=d.address||{};
+  const parts=[];
+  // ulice + číslo popisné
+  if(a.road){
+    let street=a.road;
+    if(a.house_number) street+=' '+a.house_number;
+    parts.push(street);
+  } else if(a.house_number){
+    parts.push(a.house_number);
+  }
+  // obec
+  const obec=a.village||a.hamlet||a.suburb||a.town||a.city||'';
+  if(obec) parts.push(obec);
+  // kraj/okres
+  if(a.county) parts.push(a.county);
+  return parts.length?parts.join(', '):d.display_name.split(',').slice(0,3).join(',').trim();
+}
+
+function highlightMatch(text, query){
+  const idx=text.toLowerCase().indexOf(query.toLowerCase());
+  if(idx<0) return document.createTextNode(text);
+  const span=document.createElement('span');
+  span.appendChild(document.createTextNode(text.slice(0,idx)));
+  const b=document.createElement('strong');
+  b.style.color='var(--orange2)';
+  b.textContent=text.slice(idx,idx+query.length);
+  span.appendChild(b);
+  span.appendChild(document.createTextNode(text.slice(idx+query.length)));
+  return span;
+}
+
+addrInput.addEventListener('input', ()=>{
+  clearTimeout(addrTimer);
+  const q=addrInput.value.trim();
+  if(q.length<3){ addrList.classList.remove('show'); return; }
+  addrTimer=setTimeout(async()=>{
+    try{
+      const r=await fetch(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&countrycodes=cz&limit=6&q=${encodeURIComponent(q)}`);
+      const data=await r.json();
+      addrList.innerHTML='';
+      if(!data.length){ addrList.classList.remove('show'); return; }
+      data.forEach(d=>{
+        const short=formatAddr(d);
+        const div=document.createElement('div');
+        div.className='addr-item';
+        // Ikona místa
+        const ico=document.createElement('span');
+        ico.className='addr-ico';
+        ico.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+        const txt=document.createElement('span');
+        txt.className='addr-txt';
+        txt.appendChild(highlightMatch(short, q));
+        div.appendChild(ico);
+        div.appendChild(txt);
+        div.onclick=()=>{ addrInput.value=short; addrList.classList.remove('show'); };
+        addrList.appendChild(div);
+      });
+      addrList.classList.add('show');
+    }catch(e){ addrList.classList.remove('show'); }
+  },350);
+});
+document.addEventListener('click',e=>{ if(!e.target.closest('.addr-wrap')) addrList.classList.remove('show'); });
+
+// ---------------- FORM ----------------
+document.getElementById('leadForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  // TODO: napojit odesílání (Formspree / vlastní endpoint).
+  // Příklad: fetch('https://formspree.io/f/XXXX', {method:'POST', body:new FormData(e.target)})
+  document.getElementById('leadForm').style.display='none';
+  document.getElementById('sentMsg').style.display='block';
+});
+
+// ---------------- INPUTS LIVE ----------------
+['spotreba','cenaVT','cenaNT','aCena','aKwp','aSpotreba','aCenaVT','aCenaNT'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el){
+    el.addEventListener('input',prepocet);
+    el.addEventListener('change',prepocet);
+    el.addEventListener('keyup',prepocet);
+  }
+});
+
+// ---------------- PŘEPÍNÁNÍ REŽIMŮ ----------------
+const panelA = document.getElementById('panelA');
+const panelB = document.getElementById('panelB');
+const btnA = document.getElementById('modeA');
+const btnB = document.getElementById('modeB');
+const heroSub = document.querySelector('.hero-sub');
+const bcmpH = document.querySelector('.bigcmp-h');
+function setMode(m){
+  CURRENT_MODE = m;
+  const isA = (m==='A');
+  panelA.style.display = isA?'block':'none';
+  panelB.style.display = isA?'none':'block';
+  btnA.classList.toggle('active', isA);
+  btnB.classList.toggle('active', !isA);
+  if(heroSub) heroSub.textContent = isA
+    ? 'Máte už cenovou nabídku na fotovoltaiku? Zadejte cenu a výkon a hned uvidíte měsíční splátku i to, za jak dlouho se vám elektrárna vrátí.'
+    : 'Zadejte jen svou roční spotřebu. Zbytek vyřešíme my a okamžitě uvidíte, za jak dlouho se vám elektrárna zaplatí a kolik na ní celkem vyděláte.';
+  prepocet();
+}
+btnA.addEventListener('click', ()=>setMode('A'));
+btnB.addEventListener('click', ()=>setMode('B'));
+
+/* ── SLIDER ── */
+function updSlider(yr){
+  var yr2=Math.max(1,Math.min(25,yr));
+  var cum=window._cumSav||[];
+  var cena=window._cena||0;
+  var splMes=window._splatkaMes||0;
+  var ROKY_SPL=window._rokySpla||25;
+  var slEl=document.getElementById('sliderEl');
+  if(slEl){
+    slEl.value=yr2;
+    var fp=(yr2-1)/24*100;
+    slEl.style.background='linear-gradient(90deg,var(--orange) 0%,var(--orange) '+fp+'%,var(--line) '+fp+'%,var(--line) 100%)';
+  }
+  document.querySelectorAll('.spill').forEach(function(p){p.classList.toggle('on',+p.dataset.yr===yr2);});
+  if(!cum.length||!cena){return;}
+  var cumUsp=cum[yr2]||0;           // kumulativní úspora na energiích (s 5% růstem)
+  var cumSpl=splMes*Math.min(yr2,ROKY_SPL)*12; // kumulativní zaplacené splátky
+  var netVal=cumUsp-cumSpl;         // čistý zisk: ušetřeno − zaplaceno na splátkách
+  var pct=Math.min(100,Math.max(0,cumUsp/cena*100));
+  var yrWord=yr2===1?'rok':yr2<=4?'roky':'let';
+  var lbl=document.getElementById('slLbl');
+  var sv=document.getElementById('slVal');
+  var fill=document.getElementById('slFill');
+  var txt=document.getElementById('slTxt');
+  var inPlus=(netVal>=0);
+  if(lbl) lbl.textContent='Za '+yr2+' '+yrWord+' — čistý výsledek';
+  if(sv){
+    sv.textContent=(netVal>=0?'+ ':'')+fmt(netVal)+' Kč';
+    sv.className='sres-val '+(inPlus?'pos':'neg');
+  }
+  if(fill){
+    fill.style.width=pct.toFixed(1)+'%';
+    fill.style.background=inPlus
+      ?'linear-gradient(90deg,#1ca866,#34d17e)'
+      :'linear-gradient(90deg,#e05050,#f5921e)';
+  }
+  if(txt){
+    if(inPlus){
+      txt.textContent='✓ V plusu — celkový čistý zisk '+fmt(netVal)+' Kč';
+      txt.className='sbar-txt done';
+    } else {
+      txt.textContent='Ještě '+Math.round(pct)+'% ceny pokryto · rozdíl '+fmt(Math.abs(netVal))+' Kč';
+      txt.className='sbar-txt';
+    }
+  }
+}
+(function(){
+  var slRng=document.getElementById('sliderEl');
+  if(slRng)slRng.addEventListener('input',function(){updSlider(+slRng.value);});
+  document.querySelectorAll('.spill').forEach(function(p){
+    p.addEventListener('click',function(){updSlider(+p.dataset.yr);});
+  });
+})();
+
+
+function submitForm(e){
+  e.preventDefault();
+  document.getElementById('leadForm').style.display='none';
+  document.getElementById('sentMsg').style.display='block';
+}
+
+function init(){
+  prepocet();
+  updSlider(1);
+}
+// spustíme hned a také po plném načtení jako záloha
+init();
+window.addEventListener('load', init);
+window.addEventListener('resize', function(){
+  if(window._cumSav && window._cumSav.length) prepocet();
+});
+</script>
+</body>
+</html>
